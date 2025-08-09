@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# IDE/editor
+.idea/
+.vscode/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large/derived data and outputs
+runs/
+videos/
+yedek/
+
+# Datasets
+datasets/
+datasets2/
+merged_dataset/
+
+# Model weights and large binaries
+weights/
+models/*.pt
+models/*.pth
+*.pt
+*.pth
+
+# Caches
+**/labels.cache

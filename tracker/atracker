@@ -1,0 +1,40 @@
+# import cv2
+# import numpy as np
+# import sys
+# import os
+# sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')))
+# from strongSort.strong_sort import StrongSORT
+
+# # FishTracker: StrongSORT ile takip modülü
+# class FishTracker:
+#     def __init__(self):
+#         self.tracker = StrongSORT(
+#             model_weights_path="weights/osnet_x0_25.pth",  # Önceden indirilmiş olmalı
+#             device="cuda",  # "cpu" kullanıyorsan burayı değiştir
+#             max_age=30,
+#             n_init=3,
+#             max_cosine_distance=0.5,
+#             nn_budget=None
+#         )
+
+#     def update(self, detections, frame):
+#         boxes = detections.xyxy
+#         confidences = detections.confidence
+#         class_ids = detections.class_id
+#         raw_detections = []
+
+#         for box, conf, cls in zip(boxes, confidences, class_ids):
+#             x1, y1, x2, y2 = map(float, box)
+#             w = x2 - x1
+#             h = y2 - y1
+#             raw_detections.append(([x1, y1, w, h], float(conf), int(cls)))
+
+#         tracks = self.tracker.update_tracks(raw_detections, frame=frame)
+
+#         # Ekstra: bbox bilgilerini track objesine ekle (opsiyonel)
+#         for i, track in enumerate(tracks):
+#             if track.is_confirmed() and not track.is_deleted():
+#                 if i < len(boxes):
+#                     track.detector_bbox = boxes[i]
+
+#         return tracks  
